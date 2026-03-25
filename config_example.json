@@ -1,0 +1,30 @@
+{
+    "model_config": {
+        "architecture": "VGG19",
+        "input_shape": [224, 224, 3],
+        "num_classes": 4,
+        "class_names": ["Normal", "Stage_1_ROP", "Stage_2_ROP", "Stage_3_ROP"]
+    },
+    "training_config": {
+        "batch_size": 32,
+        "epochs": 50,
+        "learning_rate": 0.001,
+        "fine_tune": true,
+        "fine_tune_epochs": 20,
+        "validation_split": 0.2
+    },
+    "preprocessing_config": {
+        "target_size": [224, 224],
+        "clahe_clip_limit": 2.0,
+        "clahe_tile_grid_size": [8, 8],
+        "circular_crop_margin": 0.1
+    },
+    "augmentation_config": {
+        "rotation_range": 20,
+        "width_shift_range": 0.2,
+        "height_shift_range": 0.2,
+        "horizontal_flip": true,
+        "zoom_range": 0.2,
+        "brightness_range": [0.8, 1.2]
+    }
+}
